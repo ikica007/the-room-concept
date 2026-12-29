@@ -1,9 +1,24 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
 import { nijanse } from '../podaci/salon';
 import Snimak from './Snimak';
 
 export default function TonKarta({ izaberi }: { izaberi: (id: string) => void }) {
   const [otvorena, setOtvorena] = useState('med');
+  // Na telefonu se nijanse otvaraju jedna ispod druge. Kad se gornja zatvori, strana bi odskočila,
+  // pa dodirnuta nijansa ostaje tačno tamo gdje je bila.
+  const sidro = useRef<{ el: Element; vrh: number } | null>(null);
+  const otvori = (id: string) => (e: MouseEvent<HTMLButtonElement>) => {
+    const el = e.currentTarget.closest('.pramen')!;
+    sidro.current = { el, vrh: el.getBoundingClientRect().top };
+    setOtvorena(id);
+  };
+  useLayoutEffect(() => {
+    if (!sidro.current) return;
+    const { el, vrh } = sidro.current;
+    sidro.current = null;
+    const pomak = el.getBoundingClientRect().top - vrh;
+    if (pomak) window.scrollBy({ top: pomak, behavior: 'instant' });
+  }, [otvorena]);
   return (
     <section className="nijanse" id="nijanse" aria-labelledby="nijanse-naslov">
       <div className="nijanse-uvod">
@@ -16,7 +31,7 @@ export default function TonKarta({ izaberi }: { izaberi: (id: string) => void })
           return (
             <article key={n.id} className={jeste ? 'pramen otvoren' : 'pramen'}>
               <button type="button" className="pramen-dugme" aria-expanded={jeste} aria-controls={`nijansa-${n.id}`}
-                onClick={() => setOtvorena(n.id)} style={{ backgroundImage: `url(${n.pramen})` }}>
+                onClick={otvori(n.id)} style={{ backgroundImage: `url(${n.pramen})` }}>
                 <span>{n.naziv}</span>
               </button>
               <div className="pramen-sadrzaj" id={`nijansa-${n.id}`} hidden={!jeste}>

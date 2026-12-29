@@ -59,7 +59,7 @@ section:focus { outline: none; }
 .nijanse-uvod, .radovi-uvod { padding: 0 var(--rub); display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px 48px; align-items: end; }
 .nijanse-uvod p, .radovi-uvod p { max-width: 46ch; }
 .karta { display: flex; height: clamp(520px, 74vh, 760px); margin-top: clamp(36px, 5vw, 64px); }
-.pramen { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; transition: flex-grow .55s cubic-bezier(.2, .7, .1, 1); }
+.pramen { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; overflow-anchor: none; transition: flex-grow .55s cubic-bezier(.2, .7, .1, 1); }
 .pramen.otvoren { flex-grow: 7; }
 .pramen-dugme { position: absolute; inset: 0; width: 100%; border: 0; background-size: cover; background-position: center; color: #fff; text-align: left; }
 .pramen-dugme span { position: absolute; left: 0; bottom: 0; padding: 60px 12px 20px; width: 100%; font: 700 23px/1 var(--masina); letter-spacing: -.05em; background: linear-gradient(transparent, rgb(0 0 0 / .62)); }
